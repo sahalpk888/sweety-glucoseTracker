@@ -5,19 +5,30 @@ interface AppContextType {
   setUser: (user: string | null) => void;
 }
 
+
+
 const AppContext = createContext<AppContextType | null>(null);
+
+
 
 export const AppContextProvider = ({
   children,
 }: {
   children: React.ReactNode;
 }) => {
+
+
   const [user, setUser] = useState<string | null>("sahal");
+
+
+
 
   const value = {
     user,
     setUser,
   };
+
+
 
   return (
     <AppContext.Provider value={value}>
@@ -25,6 +36,10 @@ export const AppContextProvider = ({
     </AppContext.Provider>
   );
 };
+
+
+
+
 
 export const useAppContext = () => {
   const context = useContext(AppContext);
