@@ -1,6 +1,9 @@
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import cors from "cors";
+import doctorRouter from './routers/doctorRouter.js';
+
+import userRouter from './routers/userRouter.js';
 
 
 
@@ -27,6 +30,11 @@ app.use(express.json())
 app.get('/',(req,res)=>{
     res.send("Hello,Welcome")
 })
+
+app.use('/api/dr',doctorRouter)
+app.use('/api/user',userRouter)
+
+
 
 
 export default app;
