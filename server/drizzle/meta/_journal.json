@@ -8,6 +8,13 @@
       "when": 1798878606243,
       "tag": "0000_certain_sharon_carter",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798884711081,
+      "tag": "0001_aromatic_black_tarantula",
+      "breakpoints": true
     }
   ]
 }

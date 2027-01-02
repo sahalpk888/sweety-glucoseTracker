@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/api";
+import { useAppContext } from "../context/Appcontext";
+import axios from "axios";
 
 
 
@@ -22,17 +24,11 @@ interface Doctor {
 
 const Signup = () => {
 
- 
 
-    /* const doctors=[
-        {name:"alex"},
-        {name:"george"},
-        {name:"john"},
-        {name:"katie"},
-        {name:"philip"},
-    ] */
 
     const [doctors, setDoctors] = useState<Doctor[]>([]);
+    const [errors, setErrors] = useState<Record<string, string[]>>({});
+    const {navigate}=useAppContext()
 
 
   const [formData, setFormData] = useState<PaitentSignup>({
@@ -53,10 +49,28 @@ const Signup = () => {
 
 
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async(e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    console.log(formData);
+    try{
+      const resp=await api.post('/api/user/signup',formData)
+
+      if(resp.data.success){
+                alert("Registered successfully !");
+                navigate('/login')
+                
+            }
+
+    }catch(err){
+   
+      
+           if (axios.isAxiosError(err)) {
+                console.log("Backend response:", err.response?.data);
+                setErrors(err.response?.data?.error || {});
+            } 
+    }
+
+     
   };
 
   useEffect(()=>{
@@ -175,6 +189,14 @@ const Signup = () => {
         </p>
 
       </div>
+
+      {(errors?.name || errors?.email || errors?.password) && (
+            <p className="text-red-500 text-sm mt-10 border border-black p-5">
+                {errors?.name?.[0]}
+                {errors?.email?.[0]}
+                {errors?.password?.[0]}
+            </p>
+        )}
     </div>
   );
 };
