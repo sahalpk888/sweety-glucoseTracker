@@ -148,12 +148,12 @@ const DrSignup = () => {
       </div>
 
       {(errors?.name || errors?.email || errors?.password) && (
-  <p className="text-red-500 text-sm mt-10 border border-black p-5">
-    {errors?.name?.[0]}
-    {errors?.email?.[0]}
-    {errors?.password?.[0]}
-  </p>
-)}
+            <p className="text-red-500 text-sm mt-10 border border-black p-5">
+                {errors?.name?.[0]}
+                {errors?.email?.[0]}
+                {errors?.password?.[0]}
+            </p>
+        )}
 
     </div>
   )
