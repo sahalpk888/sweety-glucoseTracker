@@ -7,11 +7,11 @@ import { AppContextProvider } from './context/Appcontext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppContextProvider>
-        <BrowserRouter>
-           <App />
-        </BrowserRouter>
-    </AppContextProvider>
+      <BrowserRouter>
+          <AppContextProvider>
+                <App />
+          </AppContextProvider>
+       </BrowserRouter>
     
   </StrictMode>,
 )
