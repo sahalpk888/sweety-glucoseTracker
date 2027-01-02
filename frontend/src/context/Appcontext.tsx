@@ -1,8 +1,14 @@
 import { createContext, useContext, useState } from "react";
+import { useNavigate, type NavigateFunction } from "react-router";
+
 
 interface AppContextType {
   user: string | null;
   setUser: (user: string | null) => void;
+  navigate: NavigateFunction;
+  
+
+
 }
 
 
@@ -19,6 +25,10 @@ export const AppContextProvider = ({
 
 
   const [user, setUser] = useState<string | null>("sahal");
+  
+  const navigate=useNavigate()
+
+
 
 
 
@@ -26,6 +36,8 @@ export const AppContextProvider = ({
   const value = {
     user,
     setUser,
+    navigate
+  
   };
 
 

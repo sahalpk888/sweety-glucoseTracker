@@ -1,6 +1,8 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../api/api";
+
 
 
 
@@ -8,27 +10,36 @@ interface PaitentSignup{
     name:string,
     email:string,
     password:string,
-    doctorName:string
+    doctorId:string
+}
+
+interface Doctor {
+    doctorId: string;
+    doctorName: string;
 }
 
 
 
 const Signup = () => {
 
-    const doctors=[
+ 
+
+    /* const doctors=[
         {name:"alex"},
         {name:"george"},
         {name:"john"},
         {name:"katie"},
         {name:"philip"},
-    ]
+    ] */
+
+    const [doctors, setDoctors] = useState<Doctor[]>([]);
 
 
   const [formData, setFormData] = useState<PaitentSignup>({
     name: "",
     email: "",
     password: "",
-    doctorName: "",
+    doctorId: "",
   });
 
 
@@ -45,10 +56,25 @@ const Signup = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    
-
     console.log(formData);
   };
+
+  useEffect(()=>{
+
+    const handle=async()=>{
+      try{
+        const res=await api.get('/api/user/drinfo')
+        setDoctors(res.data.result);
+
+
+      }catch(err){
+        console.log(err)
+      }
+    }
+
+    handle()
+
+  },[])
 
 
 
@@ -118,11 +144,11 @@ const Signup = () => {
             <label className="block text-sm font-medium text-slate-700 mb-2">
               Doctor Name
             </label>
-             <select required value={formData.doctorName} name="doctorName" onChange={handleChange} className="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+             <select required value={formData.doctorId} name="doctorId" onChange={handleChange} className="w-full px-4 py-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                  <option value="">Select</option>
                  {
-                    doctors.map((dr,idx)=>(
-                        <option key={idx} value={dr.name}>Dr. {dr.name.charAt(0).toUpperCase()+dr.name.slice(1)}</option>
+                    doctors.map((dr)=>(
+                        <option key={dr.doctorId} value={dr.doctorId}>Dr. {dr.doctorName.charAt(0).toUpperCase()+dr.doctorName.slice(1)}</option>
                     ))
                  }
                  
